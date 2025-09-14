@@ -3,13 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faky</title>
+    <title>Faky - Deepfake Detector</title>
+    <style>
+        /* Background Styling */
+        body {
+            background-image: url('/static/images.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Header Styling */
+        .header {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 16px;
+            font-weight: 300;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* Form Container with Glassmorphism */
+        .upload-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Input Styling */
+        input[type="file"] {
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* Button Styling */
+        input[type="submit"] {
+            padding: 12px 25px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00bfff, #007bff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            transform: scale(1.05);
+        }
+
+    </style>
 </head>
 <body>
-    <h2>Upload an MP4 File</h2>
-    <form action="/upload" method="post" enctype="multipart/form-data">
-        <input type="file" name="file" accept="image/jpg">
-        <input type="submit" value="Upload">
-    </form>
+
+    <!-- Header Section -->
+    <div class="header">
+        <h1>Faky - Deepfake Detector</h1>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="upload-container">
+        <h2>Upload a JPG File</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/jpeg, image/jpg">
+            <br>
+            <input type="submit" value="Upload">
+        </form>
+    </div>
+
 </body>
 </html>
